@@ -1,0 +1,357 @@
+---
+import Icon from './Icon.astro';
+import { experience } from '../data/cv';
+---
+
+<section class="section exp" id="experiencia" aria-labelledby="exp-title">
+  <div class="shell">
+    <div class="exp__head">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Experiencia laboral</p>
+        <h2 id="exp-title">Tres años <span class="hl">en equipos reales</span></h2>
+        <p>
+          No son proyectos de escritorio: código en producción, bases de datos de clientes y procesos que alguien usa
+          todos los días. Este es el recorrido, del puesto actual hacia atrás.
+        </p>
+      </div>
+
+      <dl class="exp__figures" data-reveal style="--delay:80ms">
+        <div>
+          <dt>Empresas</dt>
+          <dd>3</dd>
+        </div>
+        <div>
+          <dt>Desde</dt>
+          <dd>2024</dd>
+        </div>
+        <div>
+          <dt>Rol</dt>
+          <dd>Backend</dd>
+        </div>
+      </dl>
+    </div>
+
+    <ol class="timeline">
+      {
+        experience.map((job, index) => (
+          <li class:list={['job', job.current && 'job--current']} data-reveal style={`--delay:${index * 110}ms`}>
+            <div class="job__aside">
+              <span class="job__year">{job.years}</span>
+              <p class="job__period">{job.period}</p>
+              {job.current && (
+                <span class="job__badge">
+                  <span class="job__pulse" aria-hidden="true" />
+                  Puesto actual
+                </span>
+              )}
+              <p class="job__focus">{job.focus}</p>
+            </div>
+
+            <div class="job__panel">
+              <span class="job__order" aria-hidden="true">
+                {job.order}
+              </span>
+
+              <header class="job__header">
+                <h3>{job.company}</h3>
+                <p class="job__role">{job.role}</p>
+              </header>
+
+              <p class="job__summary">{job.summary}</p>
+
+              <ul class="job__highlights">
+                {job.highlights.map((point) => (
+                  <li>
+                    <Icon name="check" size={14} />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul class="job__stack">
+                {job.stack.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .exp__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  /* Cifras de cabecera: dan peso a la sección de un vistazo */
+  .exp__figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--stroke-soft);
+  }
+
+  .exp__figures dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    margin-bottom: 0.3rem;
+  }
+
+  .exp__figures dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .timeline {
+    position: relative;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  /* Riel vertical del timeline */
+  .job::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    bottom: -2.5rem;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0.55), rgb(var(--accent-rgb) / 0.12), transparent);
+  }
+
+  .job:last-child::before {
+    bottom: 0;
+  }
+
+  .job__aside {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  /* Punto del riel, alineado con el año */
+  .job__aside::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 0.9rem;
+    width: 12px;
+    height: 12px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px rgb(6 6 13 / 0.95);
+  }
+
+  /* Año grande: ancla visual de cada etapa */
+  .job__year {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: rgb(255 255 255 / 0.16);
+    transition: color 0.45s var(--ease);
+  }
+
+  .job:hover .job__year {
+    color: rgb(255 255 255 / 0.34);
+  }
+
+  .job--current .job__year,
+  .job--current:hover .job__year {
+    color: var(--accent);
+  }
+
+  .job__period {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--fg-muted);
+    letter-spacing: -0.01em;
+  }
+
+  .job__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+
+  .job__pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-ink);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .job__focus {
+    font-size: 0.82rem;
+    color: var(--fg-dim);
+    max-width: 20ch;
+  }
+
+  .job__panel {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: 1rem;
+    background: var(--glass);
+    border: 1px solid var(--stroke);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    overflow: hidden;
+    transition:
+      transform 0.45s var(--ease),
+      background-color 0.45s var(--ease),
+      border-color 0.45s var(--ease);
+  }
+
+  .job--current .job__panel {
+    border-color: rgb(var(--accent-rgb) / 0.35);
+  }
+
+  .job__panel:hover {
+    transform: translateY(-4px);
+    background: var(--glass-strong);
+    border-color: rgb(var(--accent-rgb) / 0.45);
+  }
+
+  .job__order {
+    position: absolute;
+    top: -0.6rem;
+    right: 0.7rem;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: rgb(255 255 255 / 0.05);
+    pointer-events: none;
+  }
+
+  .job__header h3 {
+    font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem);
+  }
+
+  .job__role {
+    font-size: 0.85rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.45rem;
+  }
+
+  .job__summary {
+    color: var(--fg-muted);
+    font-size: 1rem;
+    max-width: 62ch;
+  }
+
+  .job__highlights {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--stroke-soft);
+  }
+
+  .job__highlights li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+    font-size: 0.94rem;
+    color: var(--fg-muted);
+  }
+
+  .job__highlights svg {
+    color: var(--accent);
+    margin-top: 0.28rem;
+  }
+
+  .job__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.15rem;
+  }
+
+  .job__stack li {
+    padding: 0.32rem 0.75rem;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    color: var(--fg-muted);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--stroke);
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .exp__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .job__aside {
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    .job__year {
+      font-size: 2.25rem;
+    }
+    .job__focus {
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+  }
+</style>

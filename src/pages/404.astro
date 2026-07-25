@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout
+  title="Página no encontrada — Luis Fernando Barrantes"
+  description="La página que buscas no existe o fue movida. Vuelve al portafolio de Luis Fernando Barrantes, Ingeniero de Software."
+  noindex
+>
+  <Header />
+  <main id="contenido" class="section notfound">
+    <div class="shell">
+      <p class="eyebrow">Error 404</p>
+      <h1>Esta ruta <span class="hl">no responde</span></h1>
+      <p class="lead">
+        El recurso que buscas no existe o cambió de dirección. Volvamos a un endpoint que sí devuelve 200.
+      </p>
+      <a class="btn btn--primary" href="/">
+        Ir al inicio
+        <Icon name="arrow" size={16} />
+      </a>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .notfound .shell {
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
+    min-height: 50vh;
+    align-content: center;
+  }
+</style>

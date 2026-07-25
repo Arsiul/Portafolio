@@ -1,0 +1,203 @@
+---
+import Icon from './Icon.astro';
+import { navLinks, profile } from '../data/cv';
+---
+
+<header class="site-header" id="top">
+  <div class="shell bar glass glass--edge">
+    <a class="brand" href="#top" aria-label={`${profile.fullName}, inicio`}>
+      <span class="brand__mark" aria-hidden="true">{profile.initials}</span>
+      <span class="brand__text">
+        <span class="brand__name">Barrantes</span>
+        <span class="brand__role">{profile.role}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul>
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary bar__cta" href="#contacto">
+      Hablemos
+      <Icon name="arrow" size={16} />
+    </a>
+
+    <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="nav-mobile">
+      <span class="sr-only">Abrir menú</span>
+      <Icon name="menu" size={22} />
+    </button>
+  </div>
+
+  <nav class="nav-mobile glass" id="nav-mobile" hidden aria-label="Navegación móvil">
+    <ul>
+      {
+        navLinks.map((link) => (
+          <li>
+            <a href={link.href}>
+              {link.label}
+              <Icon name="arrow" size={16} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-block: 0.85rem;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.55rem 0.65rem 0.55rem 0.9rem;
+    border-radius: 999px;
+    background: rgb(10 10 22 / 0.55);
+    box-shadow: 0 18px 40px -30px rgb(0 0 0 / 0.9);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-right: auto;
+  }
+
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    color: var(--accent-ink);
+  }
+
+  .brand__text {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .brand__role {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+
+  .nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .nav a {
+    display: block;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+    transition:
+      color 0.3s var(--ease),
+      background-color 0.3s var(--ease);
+  }
+
+  .nav a:hover {
+    color: var(--fg);
+    background: var(--glass-strong);
+  }
+
+  .bar__cta {
+    padding: 0.65rem 1.2rem;
+    font-size: 0.88rem;
+  }
+
+  .bar__toggle {
+    display: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--glass-strong);
+    border: 1px solid var(--stroke);
+    color: var(--fg);
+    cursor: pointer;
+  }
+
+  .nav-mobile {
+    width: min(100% - var(--gutter) * 2, var(--shell));
+    margin: 0.6rem auto 0;
+    padding: 0.6rem;
+    background: rgb(10 10 22 / 0.9);
+  }
+
+  .nav-mobile a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    color: var(--fg-muted);
+  }
+
+  .nav-mobile a:hover {
+    background: var(--glass-strong);
+    color: var(--fg);
+  }
+
+  .nav-mobile li + li {
+    border-top: 1px solid var(--stroke-soft);
+  }
+
+  @media (max-width: 900px) {
+    .nav,
+    .bar__cta {
+      display: none;
+    }
+    .bar__toggle {
+      display: grid;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.bar__toggle');
+  const panel = document.querySelector<HTMLElement>('#nav-mobile');
+
+  if (toggle && panel) {
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+  }
+</script>

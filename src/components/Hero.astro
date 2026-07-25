@@ -1,0 +1,334 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import retrato from '../assets/luis-barrantes.jpg';
+import { profile } from '../data/cv';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal>{profile.availability}</p>
+
+      <h1 id="hero-title" data-reveal style="--delay:60ms">
+        Luis Fernando<br />
+        Barrantes
+      </h1>
+
+      <p class="hero__role" data-reveal style="--delay:120ms">
+        <span>{profile.role}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{profile.headline}</span>
+      </p>
+
+      <p class="lead hero__pitch" data-reveal style="--delay:180ms">{profile.pitch}</p>
+
+      <div class="hero__actions" data-reveal style="--delay:240ms">
+        <a class="btn btn--primary" href="#contacto">
+          Trabajemos juntos
+          <Icon name="arrow" size={16} />
+        </a>
+        <a class="btn btn--ghost" href="#experiencia">
+          Ver experiencia
+          <Icon name="arrow" size={16} />
+        </a>
+      </div>
+
+      <ul class="hero__contact" data-reveal style="--delay:300ms">
+        <li>
+          <a href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={17} />
+            {profile.email}
+          </a>
+        </li>
+        <li>
+          <a href={`tel:${profile.phoneHref}`}>
+            <Icon name="phone" size={17} />
+            {profile.phone}
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" data-reveal style="--delay:200ms">
+      <div class="orb">
+        <span class="orb__blob orb__blob--a" aria-hidden="true"></span>
+        <span class="orb__blob orb__blob--b" aria-hidden="true"></span>
+        <div class="orb__disc">
+          <Picture
+            class="orb__photo"
+            src={retrato}
+            formats={['avif', 'webp']}
+            fallbackFormat="jpg"
+            widths={[280, 420, 600]}
+            sizes="(max-width: 980px) 265px, 300px"
+            alt={`Retrato de ${profile.fullName}, ${profile.role}`}
+            loading="eager"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <span class="orb__veil" aria-hidden="true"></span>
+        </div>
+        <span class="orb__ring" aria-hidden="true"></span>
+      </div>
+
+      <div class="chip chip--top glass glass--edge" aria-hidden="true">
+        <Icon name="code" size={18} />
+        <div>
+          <strong>Node.js + Express</strong>
+          <span>API REST y middlewares</span>
+        </div>
+      </div>
+
+      <div class="chip chip--bottom glass glass--edge" aria-hidden="true">
+        <Icon name="database" size={18} />
+        <div>
+          <strong>Express + SQL</strong>
+          <span>PostgreSQL normalizado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .hero__role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 0.95rem + 0.4vw, 1.2rem);
+    color: var(--fg-muted);
+    letter-spacing: -0.01em;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero__pitch {
+    max-width: 46ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.4rem;
+  }
+
+  .hero__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    padding-top: 1.4rem;
+    margin-top: 0.6rem;
+    border-top: 1px solid var(--stroke-soft);
+    width: 100%;
+  }
+
+  .hero__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    color: var(--fg-muted);
+    transition: color 0.3s var(--ease);
+  }
+
+  .hero__contact a:hover {
+    color: var(--fg);
+  }
+
+  .hero__contact svg {
+    color: var(--accent);
+  }
+
+  /* --- Composición visual --- */
+  .hero__visual {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .orb {
+    position: relative;
+    width: min(100%, 380px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  /* Disco = anillo de acento (padding) + retrato recortado en círculo */
+  .orb__disc {
+    position: relative;
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 6px;
+    background: var(--accent);
+    box-shadow: 0 30px 60px -32px rgb(0 0 0 / 0.95);
+  }
+
+  /* `Picture` genera <picture><img>: se estiliza en global, no lleva scope */
+  .orb__disc :global(picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .orb__disc :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* El rostro está en la mitad superior de la foto */
+    object-position: 50% 32%;
+  }
+
+  /* Funde el fondo blanco del retrato con la página oscura */
+  .orb__veil {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 42%, transparent 50%, rgb(6 6 13 / 0.3) 84%, rgb(6 6 13 / 0.6) 100%),
+      rgb(var(--accent-rgb) / 0.14);
+  }
+
+  .orb__ring {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    border: 1px dashed rgb(255 255 255 / 0.22);
+    animation: spin 26s linear infinite;
+    pointer-events: none;
+  }
+
+  .orb__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+  }
+
+  .orb__blob--a {
+    width: 26%;
+    aspect-ratio: 1;
+    top: 2%;
+    left: 2%;
+    background: rgb(var(--accent-rgb) / 0.85);
+    animation: float 9s ease-in-out infinite;
+  }
+
+  .orb__blob--b {
+    width: 18%;
+    aspect-ratio: 1;
+    bottom: 8%;
+    right: 3%;
+    background: rgb(var(--accent-rgb) / 0.85);
+    animation: float 11s ease-in-out infinite reverse;
+  }
+
+  .chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    background: rgb(10 10 22 / 0.7);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .chip svg {
+    color: var(--accent);
+    flex: none;
+  }
+
+  .chip strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .chip span {
+    font-size: 0.72rem;
+    color: var(--fg-dim);
+  }
+
+  .chip--top {
+    top: 6%;
+    right: -6%;
+  }
+
+  .chip--bottom {
+    bottom: 8%;
+    left: -10%;
+    animation-delay: -4s;
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    /* Ancho explícito: con `margin-inline:auto` el ítem de grid
+       pasa a shrink-to-fit y el orbe colapsa. */
+    .hero__visual {
+      order: -1;
+      width: min(100%, 340px);
+      justify-self: center;
+    }
+    .chip--top {
+      right: -2%;
+    }
+    .chip--bottom {
+      left: -2%;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .chip {
+      display: none;
+    }
+  }
+</style>

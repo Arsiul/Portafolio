@@ -1,0 +1,191 @@
+---
+import Icon from './Icon.astro';
+import { competencies } from '../data/cv';
+---
+
+<section class="section comp" id="servicios" aria-labelledby="comp-title">
+  <div class="shell">
+    <div class="comp__head">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Servicios y competencias</p>
+        <h2 id="comp-title">Cuatro frentes que cubro <span class="hl">de punta a punta</span></h2>
+      </div>
+      <p class="comp__aside lead" data-reveal style="--delay:80ms">
+        Desde una landing page para cualquier rubro hasta el modelo de datos y la API que hay detrás: diseño el
+        esquema, expongo el servicio y entrego la pantalla que lo consume.
+      </p>
+    </div>
+
+    <ol class="comp__list">
+      {
+        competencies.map((item, index) => (
+          <li class="row" data-reveal style={`--delay:${index * 90}ms`}>
+            <span class="row__index">{String(index + 1).padStart(2, '0')}</span>
+
+            <span class="row__icon">
+              <Icon name={item.icon as any} size={22} />
+            </span>
+
+            <div class="row__main">
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+
+            <ul class="row__tags">
+              {item.bullets.map((bullet) => (
+                <li>
+                  <Icon name="check" size={13} />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .comp__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .comp__aside {
+    padding-bottom: 0.35rem;
+    font-size: 1rem;
+  }
+
+  .comp__list {
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--stroke-soft);
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) minmax(0, 15rem);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1.6rem, 3vw, 2.3rem) clamp(0.75rem, 2vw, 1.5rem);
+    border-bottom: 1px solid var(--stroke-soft);
+    transition: background-color 0.4s var(--ease);
+    isolation: isolate;
+  }
+
+  .row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(var(--accent-rgb) / 0.14);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+    border-radius: 18px;
+  }
+
+  .row:hover::before {
+    opacity: 1;
+  }
+
+  .row__index {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--fg-dim);
+    transition: color 0.4s var(--ease);
+  }
+
+  .row:hover .row__index {
+    color: var(--accent);
+  }
+
+  .row__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--glass);
+    border: 1px solid var(--stroke);
+    color: var(--fg);
+    transition:
+      transform 0.45s var(--ease),
+      border-color 0.45s var(--ease);
+  }
+
+  .row:hover .row__icon {
+    transform: translateY(-3px) rotate(-4deg);
+    border-color: rgb(var(--accent-rgb) / 0.55);
+  }
+
+  .row__main {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .row__main p {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    max-width: 52ch;
+  }
+
+  .row__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    justify-content: flex-end;
+  }
+
+  .row__tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--stroke-soft);
+  }
+
+  .row__tags svg {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1000px) {
+    .comp__head {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .row {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        'index icon'
+        'main main'
+        'tags tags';
+      gap: 1rem;
+      justify-items: start;
+    }
+    .row__index {
+      grid-area: index;
+      align-self: center;
+    }
+    .row__icon {
+      grid-area: icon;
+    }
+    .row__main {
+      grid-area: main;
+    }
+    .row__tags {
+      grid-area: tags;
+      justify-content: flex-start;
+    }
+  }
+</style>

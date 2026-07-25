@@ -1,0 +1,246 @@
+---
+import Icon from './Icon.astro';
+import { profile, stats, languages } from '../data/cv';
+---
+
+<section class="section about" id="sobre-mi" aria-labelledby="about-title">
+  <div class="shell">
+    <div class="about__head" data-reveal>
+      <p class="eyebrow">Perfil profesional</p>
+      <h2 id="about-title">
+        Escribo software que <span class="hl">aguanta producción</span>, no solo demos.
+      </h2>
+    </div>
+
+    <div class="about__body">
+      <div class="about__text" data-reveal style="--delay:80ms">
+        <p class="lead">{profile.summary}</p>
+        <p class="about__note">
+          Proactivo y con facilidad para aprender nuevas tecnologías y metodologías, enfocado en soluciones eficientes,
+          escalables y alineadas con las buenas prácticas de ingeniería de software.
+        </p>
+
+        <ul class="languages">
+          {
+            languages.map((lang) => (
+              <li>
+                <Icon name="globe" size={16} />
+                <span class="languages__name">{lang.name}</span>
+                <span class="languages__level">{lang.level}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <aside class="about__card glass glass--edge" data-reveal style="--delay:160ms">
+        <h3>Datos de contacto</h3>
+        <dl>
+          <div>
+            <dt>Nombre</dt>
+            <dd>{profile.fullName}</dd>
+          </div>
+          <div>
+            <dt>Rol</dt>
+            <dd>{profile.role}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+          </div>
+          <div>
+            <dt>Teléfono</dt>
+            <dd><a href={`tel:${profile.phoneHref}`}>{profile.phone}</a></dd>
+          </div>
+          <div>
+            <dt>Ubicación</dt>
+            <dd>{profile.location}</dd>
+          </div>
+        </dl>
+
+        <a class="btn btn--primary about__cta" href={`mailto:${profile.email}`}>
+          Escríbeme
+          <Icon name="arrow" size={16} />
+        </a>
+      </aside>
+    </div>
+
+    <ul class="stats" data-reveal>
+      {
+        stats.map((stat) => (
+          <li>
+            <span class="stats__value">{stat.value}</span>
+            <span class="stats__label">{stat.label}</span>
+            <span class="stats__detail">{stat.detail}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about__head {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+
+  .about__head h2 {
+    max-width: 21ch;
+  }
+
+  .about__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: start;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .about__text {
+    display: grid;
+    gap: 1.35rem;
+    padding-top: 0.4rem;
+  }
+
+  .about__note {
+    color: var(--fg-dim);
+    max-width: 56ch;
+    font-size: 0.98rem;
+  }
+
+  /* Idiomas */
+  .languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+  }
+
+  .languages li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgb(var(--accent-rgb) / 0.14);
+    border: 1px solid var(--stroke);
+  }
+
+  .languages svg {
+    color: var(--accent);
+  }
+
+  .languages__name {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .languages__level {
+    font-size: 0.8rem;
+    color: var(--fg-dim);
+  }
+
+  /* Ficha de contacto */
+  .about__card {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border-radius: var(--radius-lg);
+    display: grid;
+    gap: 1.4rem;
+    background: rgb(255 255 255 / 0.045);
+  }
+
+  .about__card h3 {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+  }
+
+  .about__card dl {
+    display: grid;
+    gap: 0.95rem;
+    margin: 0;
+  }
+
+  .about__card dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .about__card dd {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--fg);
+    overflow-wrap: anywhere;
+  }
+
+  .about__card dd a {
+    transition: color 0.3s var(--ease);
+  }
+
+  .about__card dd a:hover {
+    color: var(--accent);
+  }
+
+  .about__cta {
+    justify-content: center;
+  }
+
+  /* Cifras */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 1px solid var(--stroke-soft);
+  }
+
+  .stats li {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--stroke-soft);
+  }
+
+  .stats__value {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 1.6rem + 3vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+  }
+
+  .stats__label {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .stats__detail {
+    font-size: 0.8rem;
+    color: var(--fg-dim);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 900px) {
+    .about__body {
+      grid-template-columns: 1fr;
+    }
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

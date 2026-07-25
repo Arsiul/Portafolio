@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img"
+  aria-label="Luis Fernando Barrantes — Ingeniero de Software">
+  <defs>
+    <radialGradient id="halo" cx="0.72" cy="0.35" r="0.7">
+      <stop offset="0%" stop-color="#e6a15c" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#e6a15c" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0c101b" />
+  <rect width="1200" height="630" fill="url(#halo)" />
+
+  <g font-family="Space Grotesk, Segoe UI, sans-serif">
+    <circle cx="92" cy="88" r="26" fill="#e6a15c" />
+    <text x="92" y="97" font-size="22" font-weight="700" fill="#17110a" text-anchor="middle">LB</text>
+    <text x="134" y="96" font-size="24" font-weight="500" fill="#a4a4b8">Ingeniero de Software</text>
+
+    <text x="80" y="300" font-size="88" font-weight="700" fill="#f2f2f7" letter-spacing="-3">Luis Fernando</text>
+    <text x="80" y="396" font-size="88" font-weight="700" fill="#e6a15c" letter-spacing="-3">Barrantes</text>
+
+    <text x="80" y="470" font-size="28" fill="#a4a4b8">Java · Spring Boot · Node.js · NestJS · PostgreSQL · AWS</text>
+
+    <rect x="80" y="520" width="380" height="60" rx="30" fill="#e6a15c" />
+    <text x="270" y="558" font-size="24" font-weight="600" fill="#17110a" text-anchor="middle">
+      Landings, API REST y bases de datos
+    </text>
+  </g>
+</svg>

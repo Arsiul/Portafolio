@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Experience from '../components/Experience.astro';
+import Competencies from '../components/Competencies.astro';
+import Gallery from '../components/Gallery.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import WhatsApp from '../components/WhatsApp.astro';
+---
+
+<Layout
+  title="Luis Fernando Barrantes — Ingeniero de Software | Landing pages, API REST y Java"
+  description="Ingeniero de Software: landing pages a medida para cualquier rubro, aplicaciones web y API REST con Java, Spring Boot, Node.js y NestJS. Arquitectura Hexagonal, Clean Architecture y bases de datos SQL optimizadas."
+>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <About />
+    <Experience />
+    <Competencies />
+    <Gallery />
+    <Contact />
+  </main>
+  <Footer />
+  <WhatsApp />
+</Layout>

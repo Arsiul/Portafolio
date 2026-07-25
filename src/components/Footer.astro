@@ -1,0 +1,170 @@
+---
+import Icon from './Icon.astro';
+import { navLinks, profile } from '../data/cv';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="shell">
+    <hr class="rule" />
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Volver al inicio">
+          <span class="brand__mark" aria-hidden="true">{profile.initials}</span>
+          <span class="brand__name">{profile.fullName}</span>
+        </a>
+        <p>{profile.role} · {profile.location}</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Navegación del pie de página">
+        <h2>Secciones</h2>
+        <ul>
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer__contact">
+        <h2>Contacto</h2>
+        <ul>
+          <li>
+            <a href={`mailto:${profile.email}`}>
+              <Icon name="mail" size={16} />
+              {profile.email}
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${profile.phoneHref}`}>
+              <Icon name="phone" size={16} />
+              {profile.phone}
+            </a>
+          </li>
+          <li>
+            <span>
+              <Icon name="pin" size={16} />
+              {profile.location}
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} {profile.fullName}. Todos los derechos reservados.</p>
+      <p>Hecho con Astro · Java, Spring Boot y buenas prácticas.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-bottom: 2.5rem;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .brand__mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent-ink);
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .footer__brand p {
+    color: var(--fg-dim);
+    font-size: 0.9rem;
+    max-width: 32ch;
+  }
+
+  .footer h2 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    margin-bottom: 1.1rem;
+  }
+
+  .footer__nav ul,
+  .footer__contact ul {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .footer__nav a,
+  .footer__contact a,
+  .footer__contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+    color: var(--fg-muted);
+    transition:
+      color 0.3s var(--ease),
+      transform 0.3s var(--ease);
+  }
+
+  .footer__nav a:hover,
+  .footer__contact a:hover {
+    color: var(--fg);
+    transform: translateX(3px);
+  }
+
+  .footer__contact svg,
+  .footer__nav svg {
+    color: var(--accent);
+    flex: none;
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--stroke-soft);
+    font-size: 0.82rem;
+    color: var(--fg-dim);
+  }
+
+  @media (max-width: 800px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

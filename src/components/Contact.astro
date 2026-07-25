@@ -1,0 +1,193 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/cv';
+---
+
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="shell">
+    <div class="panel glass" data-reveal>
+      <span class="panel__glow" aria-hidden="true"></span>
+
+      <div class="panel__copy">
+        <p class="eyebrow">Contacto</p>
+        <h2 id="contact-title">
+          ¿Necesitas una landing que venda o una API que <span class="hl">sostenga</span> tu producto?
+        </h2>
+        <p class="lead">
+          Cuéntame el problema en dos líneas. Respondo con una propuesta de alcance, arquitectura y tiempos —
+          sin plantillas genéricas.
+        </p>
+      </div>
+
+      <div class="panel__actions">
+        <a class="direct direct--wa" href={profile.whatsapp} target="_blank" rel="noopener noreferrer">
+          <span class="direct__icon"><Icon name="whatsapp" size={20} /></span>
+          <span class="direct__text">
+            <span class="direct__label">WhatsApp</span>
+            <span class="direct__value">{profile.phone}</span>
+          </span>
+          <Icon name="arrow" size={18} />
+        </a>
+
+        <a class="direct" href={`mailto:${profile.email}`}>
+          <span class="direct__icon"><Icon name="mail" size={20} /></span>
+          <span class="direct__text">
+            <span class="direct__label">Email</span>
+            <span class="direct__value">{profile.email}</span>
+          </span>
+          <Icon name="arrow" size={18} />
+        </a>
+
+        <a class="direct" href={`tel:${profile.phoneHref}`}>
+          <span class="direct__icon"><Icon name="phone" size={20} /></span>
+          <span class="direct__text">
+            <span class="direct__label">Teléfono</span>
+            <span class="direct__value">{profile.phone}</span>
+          </span>
+          <Icon name="arrow" size={18} />
+        </a>
+
+        <p class="panel__note">
+          <Icon name="pin" size={15} />
+          {profile.location} · {profile.availability}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    padding: clamp(2rem, 5vw, 3.75rem);
+    border-radius: clamp(24px, 4vw, 36px);
+    background: rgb(255 255 255 / 0.04);
+  }
+
+  /* Halo del gradiente contenido dentro del panel */
+  .panel__glow {
+    position: absolute;
+    inset: -40% -10% auto -10%;
+    height: 160%;
+    background:
+      radial-gradient(40% 55% at 12% 30%, rgb(var(--accent-rgb) / 0.35), transparent 70%),
+      radial-gradient(45% 55% at 88% 70%, rgb(var(--accent-rgb) / 0.4), transparent 70%);
+    pointer-events: none;
+  }
+
+  .panel__copy {
+    position: relative;
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+
+  .panel__copy h2 {
+    max-width: 19ch;
+  }
+
+  .panel__actions {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    align-content: center;
+  }
+
+  .direct {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: 18px;
+    background: rgb(6 6 13 / 0.45);
+    border: 1px solid var(--stroke);
+    backdrop-filter: blur(10px);
+    transition:
+      transform 0.4s var(--ease),
+      border-color 0.4s var(--ease),
+      background-color 0.4s var(--ease);
+  }
+
+  .direct:hover {
+    transform: translateX(6px);
+    border-color: rgb(var(--accent-rgb) / 0.6);
+    background: rgb(6 6 13 / 0.65);
+  }
+
+  .direct > :global(svg:last-child) {
+    color: var(--fg-dim);
+    transition:
+      transform 0.4s var(--ease),
+      color 0.4s var(--ease);
+  }
+
+  .direct:hover > :global(svg:last-child) {
+    color: var(--accent);
+    transform: translate(3px, -3px);
+  }
+
+  .direct__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .direct--wa .direct__icon {
+    background: #25d366;
+    color: #06301a;
+  }
+
+  .direct--wa:hover {
+    border-color: rgb(37 211 102 / 0.6);
+  }
+
+  .direct__text {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .direct__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+  }
+
+  .direct__value {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .panel__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.83rem;
+    color: var(--fg-dim);
+  }
+
+  .panel__note svg {
+    color: var(--accent);
+    flex: none;
+  }
+
+  @media (max-width: 900px) {
+    .panel {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
